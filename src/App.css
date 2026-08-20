@@ -1,0 +1,678 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #1d1d1f;
+  background: #f3f4f6;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, #ffffff 0%, #f3f4f6 45%, #e8ebee 100%);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 24px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card,
+.game-container {
+  width: 100%;
+  max-width: 560px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 28px;
+  padding: 32px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.08);
+}
+
+.home-card {
+  text-align: center;
+}
+
+.logo {
+  font-size: 64px;
+  margin-bottom: 8px;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(30px, 7vw, 42px);
+  letter-spacing: -1.5px;
+  margin-bottom: 8px;
+}
+
+h2 {
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  color: #777;
+  line-height: 1.5;
+}
+
+.players-form {
+  margin: 32px 0 24px;
+  text-align: left;
+}
+
+.players-form h2 {
+  font-size: 18px;
+}
+
+.player-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.player-input > span {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #f0f1f3;
+  font-weight: 700;
+  color: #666;
+}
+
+input {
+  width: 100%;
+  border: 1px solid #dddfe3;
+  background: white;
+  border-radius: 14px;
+  padding: 14px 16px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #777;
+}
+
+.primary-button {
+  width: 100%;
+  border: 0;
+  border-radius: 16px;
+  padding: 16px 20px;
+  background: #171717;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.primary-button:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.secondary-button {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #666;
+  padding: 14px;
+  cursor: pointer;
+}
+
+.text-button {
+  display: block;
+  margin: 20px auto 0;
+  background: transparent;
+  border: 0;
+  color: #888;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* TABELLONE */
+
+.game-container {
+  padding: 8px 0;
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.game-header h1 {
+  margin: 3px 0 0;
+}
+
+.small-title {
+  color: #777;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.round-badge {
+  background: white;
+  border: 1px solid #e4e4e4;
+  padding: 9px 13px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.scoreboard,
+.next-manche,
+.history-preview {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.section-title h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.section-title span {
+  font-size: 12px;
+  color: #888;
+}
+
+.player-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 2px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.player-row:last-child {
+  border-bottom: 0;
+}
+
+.player-position {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.position {
+  min-width: 25px;
+  text-align: center;
+}
+
+.positive-score {
+  color: #18864b;
+}
+
+.negative-score {
+  color: #c33737;
+}
+
+.next-manche {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.next-manche-icon {
+  font-size: 50px;
+  margin-bottom: 8px;
+}
+
+.next-manche-info span {
+  font-size: 11px;
+  color: #888;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.next-manche-info h2 {
+  margin: 5px 0 20px;
+}
+
+.history-preview {
+  margin-top: 16px;
+}
+
+.history-preview h2 {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+  color: #555;
+}
+
+.history-item:last-child {
+  border-bottom: 0;
+}
+
+/* INTRO */
+
+.intro-card {
+  text-align: center;
+}
+
+.big-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f3f3f3;
+  font-size: 40px;
+}
+
+.round-label {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #888;
+  font-weight: 800;
+}
+
+.description {
+  font-size: 18px;
+  line-height: 1.55;
+  color: #555;
+  margin: 18px 0 22px;
+}
+
+.special-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  background: #f4f4f4;
+  border-radius: 16px;
+  margin-bottom: 18px;
+}
+
+.special-info span {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.intro-placeholder {
+  background: #fafafa;
+  border: 1px dashed #d5d5d5;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 20px;
+  color: #777;
+}
+
+.intro-placeholder span {
+  font-size: 25px;
+}
+
+.intro-placeholder p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* MANCHE */
+
+.round-card {
+  padding: 24px;
+}
+
+.round-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  margin-bottom: 28px;
+}
+
+.round-top h1 {
+  font-size: 26px;
+  margin: 3px 0 0;
+}
+
+.round-top > div > span {
+  font-size: 11px;
+  color: #888;
+  letter-spacing: 1px;
+  font-weight: 800;
+}
+
+.back-button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #e2e2e2;
+  background: white;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.results-section h2,
+.briscola-section h2,
+.kingone-selection h2 {
+  font-size: 19px;
+  margin-bottom: 16px;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.result-row > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.result-row > div:first-child span {
+  color: #888;
+  font-size: 12px;
+}
+
+.number-control {
+  display: flex;
+  align-items: center;
+}
+
+.number-control button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #ddd;
+  background: white;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.number-control button:first-child {
+  border-radius: 10px 0 0 10px;
+}
+
+.number-control button:last-child {
+  border-radius: 0 10px 10px 0;
+}
+
+.number-control input {
+  width: 48px;
+  height: 38px;
+  text-align: center;
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+  padding: 5px;
+}
+
+.number-control input::-webkit-inner-spin-button,
+.number-control input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.briscola-section {
+  margin-bottom: 25px;
+}
+
+.suits {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.suit-button {
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 14px;
+  padding: 12px 4px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  font-size: 12px;
+}
+
+.suit-button span {
+  font-size: 25px;
+}
+
+.suit-button.selected {
+  background: #171717;
+  color: white;
+  border-color: #171717;
+}
+
+.chosen-by {
+  text-align: center;
+  color: #777;
+  font-size: 13px;
+  margin: 14px 0 0;
+}
+
+.kingone-selection {
+  text-align: center;
+}
+
+.kingone-players {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.kingone-player {
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 14px;
+  padding: 18px 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.kingone-player.selected {
+  background: #171717;
+  color: white;
+  border-color: #171717;
+}
+
+.round-preview {
+  margin: 28px 0 18px;
+  background: #f5f5f5;
+  border-radius: 18px;
+  padding: 16px;
+}
+
+.round-preview > span {
+  display: block;
+  color: #888;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.round-preview > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 0;
+}
+
+.round-preview strong {
+  color: #555;
+}
+
+/* RISULTATO */
+
+.result-card {
+  text-align: center;
+}
+
+.round-results,
+.mini-scoreboard {
+  text-align: left;
+  margin: 24px 0;
+}
+
+.round-results {
+  background: #f5f5f5;
+  border-radius: 18px;
+  padding: 14px 18px;
+}
+
+.round-results > div,
+.mini-scoreboard > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+}
+
+.mini-scoreboard {
+  border-top: 1px solid #eee;
+  padding-top: 20px;
+}
+
+.mini-scoreboard h2 {
+  font-size: 17px;
+}
+
+.briscola-result {
+  display: inline-block;
+  background: #f3f3f3;
+  padding: 10px 16px;
+  border-radius: 999px;
+}
+
+/* FINALE */
+
+.final-card {
+  text-align: center;
+}
+
+.winner-icon {
+  font-size: 72px;
+  margin-bottom: 8px;
+}
+
+.final-ranking {
+  margin: 28px 0;
+  text-align: left;
+}
+
+.final-player {
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.final-player.winner {
+  background: #f5f5f5;
+  border-radius: 16px;
+  border-bottom: 0;
+  margin-bottom: 6px;
+  font-weight: 800;
+}
+
+.final-position {
+  font-size: 20px;
+  text-align: center;
+}
+
+.final-history {
+  text-align: left;
+  margin: 28px 0;
+  border-top: 1px solid #eee;
+  padding-top: 20px;
+}
+
+.final-history h2 {
+  font-size: 18px;
+}
+
+.final-history-round {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.final-history-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #555;
+}
+
+/* MOBILE */
+
+@media (max-width: 430px) {
+  .app {
+    padding: 16px 12px;
+    align-items: flex-start;
+  }
+
+  .card {
+    padding: 24px 18px;
+    border-radius: 22px;
+  }
+
+  .game-header {
+    margin-top: 8px;
+  }
+
+  .next-manche,
+  .scoreboard,
+  .history-preview {
+    border-radius: 20px;
+  }
+
+  .suit-button {
+    padding: 10px 2px;
+  }
+
+  .result-row {
+    gap: 8px;
+  }
+}
