@@ -30,9 +30,99 @@ button {
 .app {
   min-height: 100vh;
   padding: 24px 16px;
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+.emergency-reset {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 2;
+  border: 1px solid #dedede;
+  border-radius: 999px;
+  padding: 9px 12px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #555;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.emergency-reset:hover {
+  border-color: #c33737;
+  color: #a32c2c;
+}
+
+.reset-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(20, 20, 20, 0.42);
+}
+
+.reset-dialog {
+  width: min(100%, 390px);
+  padding: 28px;
+  border-radius: 24px;
+  background: white;
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.24);
+  text-align: center;
+}
+
+.reset-dialog-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 14px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff0f0;
+  color: #c33737;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.reset-dialog h2 {
+  margin-bottom: 8px;
+  font-size: 23px;
+}
+
+.reset-dialog p {
+  margin-bottom: 22px;
+  color: #666;
+  line-height: 1.5;
+}
+
+.reset-dialog-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.dialog-cancel-button,
+.dialog-confirm-button {
+  border: 0;
+  border-radius: 13px;
+  padding: 13px 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.dialog-cancel-button {
+  background: #f1f1f1;
+  color: #555;
+}
+
+.dialog-confirm-button {
+  background: #c33737;
+  color: white;
 }
 
 .card,
@@ -54,8 +144,61 @@ button {
 }
 
 .logo {
-  font-size: 64px;
   margin-bottom: 8px;
+}
+
+.brand-mark {
+  width: 58px;
+  height: 76px;
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #d82e45;
+  border-radius: 11px;
+  background:
+    radial-gradient(circle at 80% 18%, #ffd9df 0 12%, transparent 13%),
+    linear-gradient(145deg, #fff 0%, #fff6f7 60%, #ffd5dc 100%);
+  color: #c61f3b;
+  box-shadow: 0 6px 14px rgba(198, 31, 59, 0.2);
+  font-family: Georgia, serif;
+  font-weight: 800;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.brand-rank {
+  position: absolute;
+  top: 7px;
+  left: 8px;
+  font-size: 24px;
+}
+
+.brand-suit {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  font-size: 27px;
+}
+
+.brand-mark-small {
+  width: 19px;
+  height: 25px;
+  margin-right: 4px;
+  border-width: 1px;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.brand-mark-small .brand-rank {
+  top: 3px;
+  left: 3px;
+  font-size: 10px;
+}
+
+.brand-mark-small .brand-suit {
+  right: 3px;
+  bottom: 2px;
+  font-size: 10px;
 }
 
 h1,
@@ -134,6 +277,33 @@ input:focus {
 .primary-button:hover {
   transform: translateY(-1px);
   opacity: 0.92;
+}
+
+.error-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid #efb7b7;
+  border-radius: 14px;
+  background: #fff2f2;
+  color: #9d2525;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.error-message span {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #c33737;
+  color: white;
+  font-weight: 800;
 }
 
 .secondary-button {
@@ -251,6 +421,15 @@ input:focus {
   text-align: center;
 }
 
+.next-manche + .scoreboard {
+  margin-top: 16px;
+}
+
+.next-manche.positive-manche {
+  border-color: rgba(24, 134, 75, 0.25);
+  background: linear-gradient(145deg, #f2fff7, rgba(255, 255, 255, 0.94));
+}
+
 .next-manche-icon {
   font-size: 50px;
   margin-bottom: 8px;
@@ -267,6 +446,17 @@ input:focus {
   margin: 5px 0 20px;
 }
 
+.turn-badge {
+  display: inline-block;
+  margin: -10px 0 18px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #dff7e8;
+  color: #14713d !important;
+  font-size: 12px !important;
+  letter-spacing: 0 !important;
+}
+
 .history-preview {
   margin-top: 16px;
 }
@@ -279,9 +469,19 @@ input:focus {
 .history-item {
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
   padding: 12px 0;
   border-bottom: 1px solid #eee;
   color: #555;
+}
+
+.history-item small {
+  display: block;
+  margin-top: 5px;
+  color: #888;
+  font-size: 12px;
+  line-height: 1.4;
 }
 
 .history-item:last-child {
@@ -645,6 +845,25 @@ input:focus {
   color: #555;
 }
 
+.final-history-scores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+  margin-top: 8px;
+  color: #777;
+  font-size: 12px;
+}
+
+.share-message {
+  margin: 0 0 12px;
+  color: #18864b;
+  font-size: 13px;
+}
+
+.share-button {
+  margin-bottom: 8px;
+}
+
 /* MOBILE */
 
 @media (max-width: 430px) {
@@ -674,5 +893,102 @@ input:focus {
 
   .result-row {
     gap: 8px;
+  }
+}
+
+
+.game-time {
+  position: absolute;
+  top: 18px;
+  right: 160px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  z-index: 2;
+  font-size: 12px;
+  font-weight: 700;
+  color: #555;
+}
+
+.game-time span,
+.penalty-button {
+  border: 1px solid #dedede;
+  border-radius: 999px;
+  padding: 9px 12px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+}
+
+.penalty-button {
+  position: absolute;
+  top: 60px;
+  right: 18px;
+  z-index: 2;
+  cursor: pointer;
+  color: #555;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.penalty-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.penalty-row:last-of-type {
+  margin-bottom: 16px;
+}
+
+.cappotto-section {
+  margin: 22px 0;
+  padding: 18px;
+  border-radius: 18px;
+  background: #fff7f7;
+  border: 1px solid #f0d2d2;
+}
+
+.cappotto-section h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.cappotto-section p {
+  margin: 0 0 14px;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.final-card .winner-icon {
+  line-height: 1;
+  margin: 0 auto 18px;
+}
+
+.final-card .round-label {
+  margin: 0 0 10px;
+}
+
+@media (max-width: 560px) {
+  .game-time {
+    position: static;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 0 0 12px;
+  }
+
+  .penalty-button {
+    position: static;
+    display: block;
+    margin: 0 auto 14px;
+  }
+
+  .emergency-reset {
+    position: static;
+    display: block;
+    margin: 0 auto 10px;
   }
 }
